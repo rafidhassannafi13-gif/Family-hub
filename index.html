@@ -1,0 +1,2290 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Family Hub ❤️</title>
+
+
+<style>
+
+/* =========================
+   BASIC
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#eef1f7;
+    color:#182033;
+}
+
+.app{
+    width:100%;
+    max-width:430px;
+    min-height:100vh;
+    margin:auto;
+    background:#f7f8fc;
+    padding-bottom:90px;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+.header{
+
+    background:
+    linear-gradient(
+        135deg,
+        #5b5ce2,
+        #8b4dff
+    );
+
+    color:white;
+
+    padding:28px 20px 25px;
+
+    border-radius:
+    0 0 30px 30px;
+}
+
+
+.date-time{
+
+    font-size:14px;
+
+    opacity:.95;
+
+    margin-bottom:5px;
+
+}
+
+
+.header h1{
+
+    margin-top:6px;
+
+    font-size:28px;
+
+}
+
+
+.balance{
+
+    margin-top:20px;
+
+    padding:20px;
+
+    border-radius:20px;
+
+    background:
+    rgba(255,255,255,.18);
+
+}
+
+
+.balance p{
+
+    opacity:.85;
+
+}
+
+
+.balance h2{
+
+    font-size:32px;
+
+    margin:5px 0;
+
+}
+
+
+/* =========================
+   CONTENT
+========================= */
+
+.content{
+
+    padding:20px;
+
+}
+
+
+.page{
+
+    display:none;
+
+}
+
+
+.page.active{
+
+    display:block;
+
+}
+
+
+.title{
+
+    font-size:21px;
+
+    margin-bottom:15px;
+
+}
+
+
+/* =========================
+   QUICK ACTIONS
+========================= */
+
+.quick{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(3,1fr);
+
+    gap:12px;
+
+}
+
+
+.quick button{
+
+    border:none;
+
+    background:white;
+
+    padding:15px 5px;
+
+    border-radius:18px;
+
+    cursor:pointer;
+
+    box-shadow:
+    0 5px 15px
+    rgba(0,0,0,.06);
+
+}
+
+
+.quick button:hover{
+
+    background:#f0efff;
+
+}
+
+
+.icon{
+
+    display:block;
+
+    font-size:28px;
+
+    margin-bottom:7px;
+
+}
+
+
+/* =========================
+   CARD
+========================= */
+
+.card{
+
+    background:white;
+
+    padding:19px;
+
+    border-radius:20px;
+
+    margin-top:20px;
+
+    box-shadow:
+    0 5px 15px
+    rgba(0,0,0,.05);
+
+}
+
+
+/* =========================
+   FAMILY
+========================= */
+
+.members{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(2,1fr);
+
+    gap:12px;
+
+}
+
+
+.member{
+
+    text-align:center;
+
+    background:#f5f5ff;
+
+    padding:18px 8px;
+
+    border-radius:18px;
+
+    cursor:pointer;
+
+    transition:.2s;
+
+}
+
+
+.member:hover{
+
+    background:#eae9ff;
+
+    transform:
+    translateY(-2px);
+
+}
+
+
+.avatar{
+
+    width:60px;
+
+    height:60px;
+
+    margin:
+    auto auto 9px;
+
+    background:#e5e3ff;
+
+    border-radius:50%;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:30px;
+
+}
+
+
+.member p{
+
+    margin-top:5px;
+
+    color:#777;
+
+    font-size:12px;
+
+}
+
+
+/* =========================
+   INPUT
+========================= */
+
+.input{
+
+    width:100%;
+
+    padding:13px;
+
+    border:
+    1px solid #ddd;
+
+    border-radius:12px;
+
+    margin-bottom:10px;
+
+    font-size:15px;
+
+    outline:none;
+
+}
+
+
+.input:focus{
+
+    border-color:#6457e8;
+
+}
+
+
+/* =========================
+   BUTTON
+========================= */
+
+.action{
+
+    border:none;
+
+    background:#5b5ce2;
+
+    color:white;
+
+    padding:12px 18px;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    font-weight:bold;
+
+}
+
+
+.action:hover{
+
+    background:#4849cf;
+
+}
+
+
+/* =========================
+   TASK
+========================= */
+
+.task{
+
+    display:flex;
+
+    gap:10px;
+
+    align-items:center;
+
+    padding:13px 0;
+
+    border-bottom:
+    1px solid #eee;
+
+}
+
+
+.task:last-child{
+
+    border-bottom:none;
+
+}
+
+
+.task input{
+
+    width:18px;
+
+    height:18px;
+
+    accent-color:#6457e8;
+
+}
+
+
+/* =========================
+   EXPENSE
+========================= */
+
+.expense{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    padding:13px 0;
+
+    border-bottom:
+    1px solid #eee;
+
+}
+
+
+.expense:last-child{
+
+    border-bottom:none;
+
+}
+
+
+.price{
+
+    color:#e94b59;
+
+    font-weight:bold;
+
+}
+
+
+/* =========================
+   SAVINGS
+========================= */
+
+.progress{
+
+    width:100%;
+
+    height:11px;
+
+    background:#e5e6ed;
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    margin:14px 0 8px;
+
+}
+
+
+.progress-bar{
+
+    width:72%;
+
+    height:100%;
+
+    background:
+    linear-gradient(
+        90deg,
+        #5b5ce2,
+        #a44cff
+    );
+
+}
+
+
+/* =========================
+   NAVIGATION
+========================= */
+
+.navigation{
+
+    position:fixed;
+
+    bottom:0;
+
+    left:50%;
+
+    transform:
+    translateX(-50%);
+
+    width:min(430px,100%);
+
+    height:72px;
+
+    background:white;
+
+    display:flex;
+
+    justify-content:space-around;
+
+    align-items:center;
+
+    border-top:
+    1px solid #ddd;
+
+    box-shadow:
+    0 -5px 20px
+    rgba(0,0,0,.06);
+
+    z-index:20;
+
+}
+
+
+.navigation button{
+
+    border:none;
+
+    background:none;
+
+    color:#777;
+
+    cursor:pointer;
+
+    font-size:12px;
+
+}
+
+
+.navigation button span{
+
+    display:block;
+
+    font-size:23px;
+
+    margin-bottom:3px;
+
+}
+
+
+.navigation button.active{
+
+    color:#5b5ce2;
+
+    font-weight:bold;
+
+}
+
+
+/* =========================
+   PROFILE POPUP
+========================= */
+
+.profile-overlay{
+
+    position:fixed;
+
+    inset:0;
+
+    background:
+    rgba(0,0,0,.55);
+
+    display:none;
+
+    align-items:center;
+
+    justify-content:center;
+
+    padding:20px;
+
+    z-index:50;
+
+}
+
+
+.profile-box{
+
+    width:100%;
+
+    max-width:380px;
+
+    background:white;
+
+    border-radius:25px;
+
+    padding:25px;
+
+    text-align:center;
+
+    animation:
+    profileOpen .2s ease;
+
+}
+
+
+@keyframes profileOpen{
+
+    from{
+
+        transform:
+        scale(.8);
+
+        opacity:0;
+
+    }
+
+    to{
+
+        transform:
+        scale(1);
+
+        opacity:1;
+
+    }
+
+}
+
+
+.profile-avatar{
+
+    width:85px;
+
+    height:85px;
+
+    margin:
+    0 auto 12px;
+
+    background:#e9e7ff;
+
+    border-radius:50%;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:45px;
+
+}
+
+
+.profile-box h2{
+
+    margin-bottom:15px;
+
+}
+
+
+.profile-info{
+
+    background:#f7f7fc;
+
+    border-radius:15px;
+
+    padding:15px;
+
+    text-align:left;
+
+}
+
+
+.profile-info div{
+
+    padding:9px 0;
+
+    border-bottom:
+    1px solid #e5e5e5;
+
+}
+
+
+.profile-info div:last-child{
+
+    border-bottom:none;
+
+}
+
+
+.close-btn{
+
+    width:100%;
+
+    margin-top:15px;
+
+    border:none;
+
+    background:#5b5ce2;
+
+    color:white;
+
+    padding:13px;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    font-weight:bold;
+
+}
+
+
+/* =========================
+   TOAST
+========================= */
+
+.popup{
+
+    position:fixed;
+
+    left:50%;
+
+    bottom:90px;
+
+    transform:
+    translateX(-50%);
+
+    background:#202638;
+
+    color:white;
+
+    padding:12px 20px;
+
+    border-radius:12px;
+
+    display:none;
+
+    z-index:100;
+
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:360px){
+
+    .content{
+
+        padding:15px;
+
+    }
+
+    .header h1{
+
+        font-size:24px;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="app">
+
+
+<!-- =========================
+     HEADER
+========================= -->
+
+<div class="header">
+
+
+    <!-- LIVE DATE & TIME -->
+
+    <div class="date-time">
+
+        📅 <span id="currentDate">
+        Loading...
+        </span>
+
+        <br>
+
+        🕐 <span id="currentTime">
+        Loading...
+        </span>
+
+    </div>
+
+
+    <h1>
+        Family Hub ❤️
+    </h1>
+
+
+    <div class="balance">
+
+        <p>
+            Family Balance
+        </p>
+
+        <h2 id="balance">
+            ৳ 25,000
+        </h2>
+
+        <span>
+            আমাদের পরিবার 💜
+        </span>
+
+    </div>
+
+
+</div>
+
+
+
+<div class="content">
+
+
+<!-- =========================
+     HOME
+========================= -->
+
+<div
+    id="home"
+    class="page active"
+>
+
+
+    <h2 class="title">
+        Quick Actions
+    </h2>
+
+
+    <div class="quick">
+
+
+        <button
+            onclick="openPage('family')"
+        >
+
+            <span class="icon">
+                👨‍👩‍👧‍👦
+            </span>
+
+            Family
+
+        </button>
+
+
+        <button
+            onclick="openPage('money')"
+        >
+
+            <span class="icon">
+                💰
+            </span>
+
+            Money
+
+        </button>
+
+
+        <button
+            onclick="openPage('tasks')"
+        >
+
+            <span class="icon">
+                ✅
+            </span>
+
+            Tasks
+
+        </button>
+
+
+    </div>
+
+
+
+    <!-- TODAY TASKS -->
+
+    <div class="card">
+
+
+        <h2 class="title">
+            Today's Tasks
+        </h2>
+
+
+        <div id="homeTasks">
+        </div>
+
+
+    </div>
+
+
+
+    <!-- SAVINGS -->
+
+    <div class="card">
+
+
+        <h2 class="title">
+            Savings Goal 🎯
+        </h2>
+
+
+        <div class="progress">
+
+            <div
+                class="progress-bar">
+            </div>
+
+        </div>
+
+
+        <b>
+            72%
+        </b>
+
+
+        <p
+            style="
+            color:#777;
+            margin-top:5px
+            "
+        >
+
+            ৳7,200 / ৳10,000
+
+        </p>
+
+
+    </div>
+
+
+
+    <!-- MESSAGE -->
+
+    <div class="card">
+
+
+        <h2 class="title">
+            Family Message ❤️
+        </h2>
+
+
+        <p>
+
+            পরিবার আমাদের
+            সবচেয়ে বড় শক্তি।
+            সবাই ভালো থাকুক। ❤️
+
+        </p>
+
+
+    </div>
+
+
+</div>
+
+
+
+<!-- =========================
+     FAMILY
+========================= -->
+
+<div
+    id="family"
+    class="page"
+>
+
+
+    <h2 class="title">
+        Family Members 👨‍👩‍👧‍👦
+    </h2>
+
+
+    <div class="card">
+
+
+        <p
+            style="
+            color:#777;
+            margin-bottom:15px
+            "
+        >
+
+            যাকে দেখতে চান
+            তার profile-এ
+            click করুন 👇
+
+        </p>
+
+
+        <div class="members">
+
+
+            <!-- BABA -->
+
+            <div
+                class="member"
+                onclick="showFather()"
+            >
+
+                <div class="avatar">
+                    👨‍✈️
+                </div>
+
+                <b>
+                    বাবা
+                </b>
+
+                <p>
+                    Police (ASI)
+                </p>
+
+            </div>
+
+
+
+            <!-- MA -->
+
+            <div
+                class="member"
+                onclick="showMother()"
+            >
+
+                <div class="avatar">
+                    👩
+                </div>
+
+                <b>
+                    মা
+                </b>
+
+                <p>
+                    Home Maker
+                </p>
+
+            </div>
+
+
+
+            <!-- RAFID -->
+
+            <div
+                class="member"
+                onclick="showRafid()"
+            >
+
+                <div class="avatar">
+                    👨‍🎓
+                </div>
+
+                <b>
+                    Rafid
+                </b>
+
+                <p>
+                    Student
+                </p>
+
+            </div>
+
+
+
+            <!-- AHNAF -->
+
+            <div
+                class="member"
+                onclick="showAhnaf()"
+            >
+
+                <div class="avatar">
+                    👦
+                </div>
+
+                <b>
+                    Ahnaf Abid
+                </b>
+
+                <p>
+                    Student
+                </p>
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+
+    <div class="card">
+
+
+        <h2 class="title">
+            Family ❤️
+        </h2>
+
+
+        <p>
+
+            ভালোবাসা, সম্মান
+            আর একসাথে থাকার
+            নামই পরিবার।
+
+        </p>
+
+
+    </div>
+
+
+</div>
+
+
+
+<!-- =========================
+     MONEY
+========================= -->
+
+<div
+    id="money"
+    class="page"
+>
+
+
+    <h2 class="title">
+        Money 💰
+    </h2>
+
+
+    <div class="card">
+
+
+        <h3>
+            Current Balance
+        </h3>
+
+
+        <h2
+            id="moneyBalance"
+            style="
+            color:#5b5ce2;
+            margin:8px 0 15px
+            "
+        >
+
+            ৳ 25,000
+
+        </h2>
+
+
+        <input
+            id="expenseName"
+            class="input"
+            type="text"
+            placeholder="Expense name"
+        >
+
+
+        <input
+            id="expenseAmount"
+            class="input"
+            type="number"
+            placeholder="Amount ৳"
+        >
+
+
+        <button
+            class="action"
+            onclick="addExpense()"
+        >
+
+            + Add Expense
+
+        </button>
+
+
+    </div>
+
+
+
+    <div class="card">
+
+
+        <h2 class="title">
+            Recent Expenses
+        </h2>
+
+
+        <div id="expenses">
+
+
+            <div class="expense">
+
+
+                <span>
+                    Groceries
+                </span>
+
+
+                <span class="price">
+                    -৳1,200
+                </span>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+
+<!-- =========================
+     TASKS
+========================= -->
+
+<div
+    id="tasks"
+    class="page"
+>
+
+
+    <h2 class="title">
+        Tasks ✅
+    </h2>
+
+
+    <div class="card">
+
+
+        <input
+            id="taskInput"
+            class="input"
+            type="text"
+            placeholder="নতুন কাজ লিখুন"
+        >
+
+
+        <button
+            class="action"
+            onclick="addTask()"
+        >
+
+            + Add Task
+
+        </button>
+
+
+    </div>
+
+
+    <div class="card">
+
+
+        <div id="taskList">
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+
+<!-- =========================
+     MORE
+========================= -->
+
+<div
+    id="more"
+    class="page"
+>
+
+
+    <h2 class="title">
+        More ⚙️
+    </h2>
+
+
+    <div class="card">
+
+
+        <h2>
+            Family Hub ❤️
+        </h2>
+
+
+        <p
+            style="
+            color:#777;
+            margin-top:8px
+            "
+        >
+
+            Version 4.2
+
+        </p>
+
+
+        <p
+            style="
+            margin-top:15px
+            "
+        >
+
+            আমাদের পরিবারের
+            জন্য ছোট্ট একটি
+            সুন্দর app। 😊
+
+        </p>
+
+
+    </div>
+
+
+
+    <div class="card">
+
+
+        <h3>
+            App Features
+        </h3>
+
+
+        <p style="margin-top:10px">
+            👨‍👩‍👧‍👦 Family Profiles
+        </p>
+
+
+        <p style="margin-top:8px">
+            💰 Money Management
+        </p>
+
+
+        <p style="margin-top:8px">
+            ✅ Task Management
+        </p>
+
+
+        <p style="margin-top:8px">
+            🎯 Savings Goal
+        </p>
+
+
+        <p style="margin-top:8px">
+            📅 Live Date & Time
+        </p>
+
+
+    </div>
+
+
+</div>
+
+
+</div>
+
+
+
+<!-- =========================
+     NAVIGATION
+========================= -->
+
+<div class="navigation">
+
+
+    <button
+        class="active"
+        onclick="openPage('home')"
+        id="nav-home"
+    >
+
+        <span>
+            🏠
+        </span>
+
+        Home
+
+    </button>
+
+
+    <button
+        onclick="openPage('family')"
+        id="nav-family"
+    >
+
+        <span>
+            👥
+        </span>
+
+        Family
+
+    </button>
+
+
+    <button
+        onclick="openPage('money')"
+        id="nav-money"
+    >
+
+        <span>
+            💰
+        </span>
+
+        Money
+
+    </button>
+
+
+    <button
+        onclick="openPage('more')"
+        id="nav-more"
+    >
+
+        <span>
+            ⚙️
+        </span>
+
+        More
+
+    </button>
+
+
+</div>
+
+
+
+<!-- =========================
+     PROFILE POPUP
+========================= -->
+
+<div
+    id="profileOverlay"
+    class="profile-overlay"
+    onclick="closeProfile(event)"
+>
+
+
+    <div
+        class="profile-box"
+        onclick="event.stopPropagation()"
+    >
+
+
+        <div
+            id="profileAvatar"
+            class="profile-avatar"
+        >
+
+            👤
+
+        </div>
+
+
+        <h2 id="profileName">
+            Name
+        </h2>
+
+
+        <div class="profile-info">
+
+
+            <div>
+
+                <b>
+                    পেশা:
+                </b>
+
+                <span
+                    id="profileProfession"
+                >
+                </span>
+
+            </div>
+
+
+            <div id="phoneRow">
+
+                <b>
+                    ফোন:
+                </b>
+
+                <span
+                    id="profilePhone"
+                >
+                </span>
+
+            </div>
+
+
+        </div>
+
+
+        <button
+            class="close-btn"
+            onclick="closeProfile()"
+        >
+
+            Close
+
+        </button>
+
+
+    </div>
+
+
+</div>
+
+
+
+<!-- TOAST -->
+
+<div
+    id="popup"
+    class="popup"
+>
+</div>
+
+
+</div>
+
+
+
+<script>
+
+
+/* =========================
+   LIVE DATE & TIME
+========================= */
+
+function updateDateTime(){
+
+
+    const now =
+        new Date();
+
+
+    const date =
+        now.toLocaleDateString(
+            "bn-BD",
+            {
+                weekday:"long",
+
+                year:"numeric",
+
+                month:"long",
+
+                day:"numeric"
+            }
+        );
+
+
+    const time =
+        now.toLocaleTimeString(
+            "bn-BD",
+            {
+                hour:"numeric",
+
+                minute:"2-digit",
+
+                second:"2-digit"
+            }
+        );
+
+
+    document
+        .getElementById(
+            "currentDate"
+        )
+        .innerText = date;
+
+
+    document
+        .getElementById(
+            "currentTime"
+        )
+        .innerText = time;
+
+}
+
+
+updateDateTime();
+
+
+setInterval(
+    updateDateTime,
+    1000
+);
+
+
+
+/* =========================
+   BALANCE
+========================= */
+
+let balance = 25000;
+
+
+
+/* =========================
+   TASKS
+========================= */
+
+let tasks = [
+
+    "বাজারের জিনিস কেনা",
+
+    "বিদ্যুৎ বিল দেওয়া",
+
+    "মায়ের জন্য ওষুধ আনা"
+
+];
+
+
+
+/* =========================
+   PAGE NAVIGATION
+========================= */
+
+function openPage(page){
+
+
+    let pages =
+        document.querySelectorAll(
+            ".page"
+        );
+
+
+    pages.forEach(
+        function(p){
+
+            p.classList.remove(
+                "active"
+            );
+
+        }
+    );
+
+
+    document
+        .getElementById(page)
+        .classList.add(
+            "active"
+        );
+
+
+    let navs =
+        document.querySelectorAll(
+            ".navigation button"
+        );
+
+
+    navs.forEach(
+        function(n){
+
+            n.classList.remove(
+                "active"
+            );
+
+        }
+    );
+
+
+    let nav =
+        document.getElementById(
+            "nav-" + page
+        );
+
+
+    if(nav){
+
+        nav.classList.add(
+            "active"
+        );
+
+    }
+
+
+    renderTasks();
+
+}
+
+
+
+/* =========================
+   PROFILE
+========================= */
+
+function showProfile(
+
+    name,
+
+    profession,
+
+    phone,
+
+    avatar
+
+){
+
+
+    document
+        .getElementById(
+            "profileName"
+        )
+        .innerText = name;
+
+
+    document
+        .getElementById(
+            "profileProfession"
+        )
+        .innerText = profession;
+
+
+    document
+        .getElementById(
+            "profileAvatar"
+        )
+        .innerText = avatar;
+
+
+    let phoneRow =
+        document.getElementById(
+            "phoneRow"
+        );
+
+
+    let phoneElement =
+        document.getElementById(
+            "profilePhone"
+        );
+
+
+    if(phone){
+
+        phoneElement.innerText =
+            phone;
+
+        phoneRow.style.display =
+            "block";
+
+    }
+
+    else{
+
+        phoneRow.style.display =
+            "none";
+
+    }
+
+
+    document
+        .getElementById(
+            "profileOverlay"
+        )
+        .style.display =
+            "flex";
+
+}
+
+
+
+/* =========================
+   FATHER
+========================= */
+
+function showFather(){
+
+
+    showProfile(
+
+        "MD Rasel Rana",
+
+        "Police (ASI)",
+
+        "+8801786626968",
+
+        "👨‍✈️"
+
+    );
+
+}
+
+
+
+/* =========================
+   MOTHER
+========================= */
+
+function showMother(){
+
+
+    showProfile(
+
+        "Khadija Parvin",
+
+        "Home Maker",
+
+        "",
+
+        "👩"
+
+    );
+
+}
+
+
+
+/* =========================
+   RAFID
+========================= */
+
+function showRafid(){
+
+
+    showProfile(
+
+        "Rafid Hassan Nafi",
+
+        "Student",
+
+        "",
+
+        "👨‍🎓"
+
+    );
+
+}
+
+
+
+/* =========================
+   AHNAF ABID
+========================= */
+
+function showAhnaf(){
+
+
+    showProfile(
+
+        "Ahnaf Abid [Dumba]",
+
+        "Student",
+
+        "",
+
+        "👦"
+
+    );
+
+}
+
+
+
+/* =========================
+   CLOSE PROFILE
+========================= */
+
+function closeProfile(event){
+
+
+    if(
+
+        event &&
+
+        event.target !==
+        document.getElementById(
+            "profileOverlay"
+        )
+
+    ){
+
+        return;
+
+    }
+
+
+    document
+        .getElementById(
+            "profileOverlay"
+        )
+        .style.display =
+            "none";
+
+}
+
+
+
+/* =========================
+   RENDER TASKS
+========================= */
+
+function renderTasks(){
+
+
+    let list =
+        document.getElementById(
+            "taskList"
+        );
+
+
+    let home =
+        document.getElementById(
+            "homeTasks"
+        );
+
+
+    list.innerHTML = "";
+
+    home.innerHTML = "";
+
+
+    tasks.forEach(
+
+        function(task,index){
+
+
+            let row =
+                document.createElement(
+                    "div"
+                );
+
+
+            row.className =
+                "task";
+
+
+            row.innerHTML =
+
+                '<input type="checkbox" ' +
+
+                'onclick="completeTask(' +
+
+                index +
+
+                ')">' +
+
+                '<span>' +
+
+                task +
+
+                '</span>';
+
+
+            list.appendChild(
+                row
+            );
+
+
+
+            let homeRow =
+                document.createElement(
+                    "div"
+                );
+
+
+            homeRow.className =
+                "task";
+
+
+            homeRow.innerHTML =
+
+                '<input type="checkbox" ' +
+
+                'onclick="completeTask(' +
+
+                index +
+
+                ')">' +
+
+                '<span>' +
+
+                task +
+
+                '</span>';
+
+
+            home.appendChild(
+                homeRow
+            );
+
+
+        }
+
+    );
+
+
+    if(tasks.length === 0){
+
+
+        list.innerHTML =
+
+            "<p style='color:#777'>" +
+
+            "সব কাজ শেষ! 🎉" +
+
+            "</p>";
+
+
+        home.innerHTML =
+
+            "<p style='color:#777'>" +
+
+            "আজ কোনো task নেই 🎉" +
+
+            "</p>";
+
+    }
+
+}
+
+
+
+/* =========================
+   ADD TASK
+========================= */
+
+function addTask(){
+
+
+    let input =
+        document.getElementById(
+            "taskInput"
+        );
+
+
+    let value =
+        input.value.trim();
+
+
+    if(value === ""){
+
+
+        showMessage(
+            "আগে task লিখুন 🙂"
+        );
+
+
+        return;
+
+    }
+
+
+    tasks.push(
+        value
+    );
+
+
+    input.value = "";
+
+
+    renderTasks();
+
+
+    showMessage(
+        "Task added ✅"
+    );
+
+}
+
+
+
+/* =========================
+   COMPLETE TASK
+========================= */
+
+function completeTask(index){
+
+
+    tasks.splice(
+        index,
+        1
+    );
+
+
+    renderTasks();
+
+
+    showMessage(
+        "Task completed 🎉"
+    );
+
+}
+
+
+
+/* =========================
+   ADD EXPENSE
+========================= */
+
+function addExpense(){
+
+
+    let name =
+        document
+        .getElementById(
+            "expenseName"
+        )
+        .value
+        .trim();
+
+
+    let amount =
+        Number(
+
+            document
+            .getElementById(
+                "expenseAmount"
+            )
+            .value
+
+        );
+
+
+    if(
+
+        name === "" ||
+
+        amount <= 0
+
+    ){
+
+
+        showMessage(
+            "Expense name ও amount দিন 🙂"
+        );
+
+
+        return;
+
+    }
+
+
+    if(amount > balance){
+
+
+        showMessage(
+            "Balance যথেষ্ট নেই ❌"
+        );
+
+
+        return;
+
+    }
+
+
+    balance =
+        balance - amount;
+
+
+    document
+        .getElementById(
+            "balance"
+        )
+        .innerText =
+
+        "৳ " +
+
+        balance.toLocaleString(
+            "en-BD"
+        );
+
+
+    document
+        .getElementById(
+            "moneyBalance"
+        )
+        .innerText =
+
+        "৳ " +
+
+        balance.toLocaleString(
+            "en-BD"
+        );
+
+
+    let expense =
+        document.createElement(
+            "div"
+        );
+
+
+    expense.className =
+        "expense";
+
+
+    expense.innerHTML =
+
+        "<span>" +
+
+        name +
+
+        "</span>" +
+
+        "<span class='price'>" +
+
+        "-৳" +
+
+        amount.toLocaleString(
+            "en-BD"
+        ) +
+
+        "</span>";
+
+
+    document
+        .getElementById(
+            "expenses"
+        )
+        .prepend(
+            expense
+        );
+
+
+    document
+        .getElementById(
+            "expenseName"
+        )
+        .value = "";
+
+
+    document
+        .getElementById(
+            "expenseAmount"
+        )
+        .value = "";
+
+
+    showMessage(
+        "Expense added 💰"
+    );
+
+}
+
+
+
+/* =========================
+   TOAST MESSAGE
+========================= */
+
+function showMessage(text){
+
+
+    let popup =
+        document.getElementById(
+            "popup"
+        );
+
+
+    popup.innerText =
+        text;
+
+
+    popup.style.display =
+        "block";
+
+
+    setTimeout(
+
+        function(){
+
+            popup.style.display =
+                "none";
+
+        },
+
+        1600
+
+    );
+
+}
+
+
+
+/* =========================
+   START APP
+========================= */
+
+renderTasks();
+
+
+</script>
+
+
+</body>
+</html>
